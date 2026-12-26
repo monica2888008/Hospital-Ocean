@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Ocean RP | Painel Operacional</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#071426;
+ color:#172b46;
+ min-height:100vh;
+ padding:25px 14px;
+}
+.container{max-width:520px;margin:auto}
+.header{
+ background:linear-gradient(135deg,#0755a8,#13a8cf);
+ color:white;text-align:center;padding:30px 18px;
+ border-radius:20px;box-shadow:0 12px 30px #0005;
+}
+.logo{font-size:38px}
+.header h1{margin:10px 0 7px;font-size:25px;letter-spacing:1px}
+.header p{font-size:13px;opacity:.9;margin:0}
+.tag{
+ display:inline-block;background:#fff;color:#0876ae;
+ padding:6px 15px;border-radius:20px;
+ font-size:11px;font-weight:bold;margin-top:16px
+}
+.panel{
+ background:#fff;border-radius:18px;padding:22px;
+ margin-top:17px;box-shadow:0 8px 25px #0003
+}
+.section-title{
+ font-size:12px;font-weight:bold;color:#668099;
+ letter-spacing:1px;margin-bottom:12px
+}
+.supervisor{
+ background:linear-gradient(120deg,#e9f7ff,#f7fcff);
+ border:1px solid #cce8f8;border-radius:13px;
+ padding:15px;margin-bottom:20px
+}
+.supervisor strong{display:block;color:#0877b4;margin-top:6px}
+label{font-size:12px;font-weight:bold;display:block;margin:14px 0 7px}
+input{
+ width:100%;padding:14px;border:1px solid #cbd6e1;
+ border-radius:10px;font-size:15px;outline:none
+}
+input:focus{border-color:#168bc6}
+button{
+ width:100%;border:0;border-radius:10px;
+ padding:14px;font-weight:bold;font-size:14px;
+ cursor:pointer;margin-top:12px
+}
+.primary{
+ background:linear-gradient(100deg,#0759c4,#159ed0);
+ color:white;box-shadow:0 4px 12px #0876b533
+}
+.secondary{
+ background:#f4f8fc;color:#28445d;border:1px solid #d5e0e9
+}
+.notice{
+ background:#eaf8ff;border-radius:10px;padding:12px;
+ font-size:12px;color:#42627c;margin-top:17px;line-height:1.5
+}
+.footer{text-align:center;color:#8da5bc;font-size:11px;padding:24px}
+.hidden{display:none}
+.welcome{
+ text-align:center;background:#eaf8ff;padding:18px;
+ border-radius:12px;margin-bottom:15px
+}
+.stat{
+ background:#f2f8fc;padding:14px;border-radius:12px;
+ text-align:center;flex:1
+}
+.stats{display:flex;gap:10px;margin-top:12px}
+.stat b{font-size:22px;color:#0879b8;display:block}
+.stat span{font-size:11px;color:#627a91}
+@media(max-width:380px){body{padding:14px 9px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="header">
+ <div class="logo">🏥</div>
+ <h1>HOSPITAL OCEAN</h1>
+ <p>Gestão de equipa • Supervisão • Controlo de turnos</p>
+ <div class="tag">✦ PAINEL OPERACIONAL RP ✦</div>
+</header>
+
+<main id="login" class="panel">
+ <div class="section-title">⭐ DESTAQUES E SUPERVISÃO</div>
+ <div class="supervisor">
+  <small>SUPERVISOR(A) DA SEMANA</small>
+  <strong>🌊 A definir</strong>
+  <small>Escala semanal do Hospital Ocean</small>
+ </div>
+
+ <div class="section-title">🔐 ACESSO AO SISTEMA</div>
+ <label for="nickname">DIGITA O TEU NICKNAME NO HABBO</label>
+ <input id="nickname" placeholder="Ex: OceanStaff, Supervisor...">
+ <button class="primary" onclick="entrar()">ENTRAR NO MEU PAINEL →</button>
+ <button class="secondary" onclick="admin()">ÁREA ADMINISTRATIVA</button>
+
+ <div class="notice">
+  ℹ️ Bem-vindo ao sistema de gestão do Hospital Ocean RP.
+  Utiliza o teu nickname para entrar.
+ </div>
+</main>
+
+<section id="dashboard" class="panel hidden">
+ <div class="welcome">
+  <div style="font-size:30px">👋</div>
+  <h2 id="welcomeName">Olá!</h2>
+  <p>Bem-vindo ao Hospital Ocean RP.</p>
+ </div>
+ <div class="section-title">📊 O TEU PAINEL</div>
+ <div class="stats">
+  <div class="stat"><b>0</b><span>Turnos feitos</span></div>
+  <div class="stat"><b>0</b><span>Turnos semanais</span></div>
+ </div>
+ <div class="notice">
+  O teu painel pessoal está preparado. Os dados reais serão ligados à base de dados na próxima etapa.
+ </div>
+ <button class="secondary" onclick="voltar()">← VOLTAR</button>
+</section>
+
+<section id="admin" class="panel hidden">
+ <div class="section-title">⚙️ ÁREA ADMINISTRATIVA</div>
+ <h2>Gestão Hospital Ocean</h2>
+ <p style="font-size:13px;color:#627a91">
+  Esta área será preparada para os gerentes e supervisores.
+ </p>
+ <button class="secondary" onclick="voltar()">← VOLTAR</button>
+</section>
+
+<div class="footer">
+ HOSPITAL OCEAN RP © 2026<br>
+ Sistema de Gestão Operacional
+</div>
+</div>
+
+<script>
+function esconder(){
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('dashboard').classList.add('hidden');
+ document.getElementById('admin').classList.add('hidden');
+}
+function entrar(){
+ const nick=document.getElementById('nickname').value.trim();
+ if(!nick){alert('Escreve primeiro o teu nickname!');return;}
+ esconder();
+ document.getElementById('dashboard').classList.remove('hidden');
+ document.getElementById('welcomeName').textContent='Olá, '+nick+'!';
+}
+function admin(){
+ esconder();
+ document.getElementById('admin').classList.remove('hidden');
+}
+function voltar(){
+ esconder();
+ document.getElementById('login').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
